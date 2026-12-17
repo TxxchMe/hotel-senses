@@ -13,12 +13,44 @@
    10. Selector "Elige tu sentido" (retipea el texto al cambiar)
    11. Guía de respiración (inhala / exhala, 4 + 4 s)
    12. Formulario sin backend (abre el correo)
+   13. Preguntas frecuentes (acordeón)
+   14. Sonido ambiente del mar (opcional, Web Audio)
+   15. Volver arriba (botón con anillo de progreso)
+   0.  Cortinilla de entrada (se cierra a 1,2 s tras cargar, nunca más tarde de 3 s)
 */
 (function () {
   'use strict';
 
   var reduce = false; /* animaciones activas siempre (Windows con efectos de animación desactivados también las verá) */
   var puedeHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* ---------- 0. Cortinilla de entrada ----------
+     Se cierra 1,2 s después de cargar la página, y nunca más tarde de 3 s.
+     Es solo visual (pointer-events: none): la página responde desde el primer instante. */
+  var intro = document.getElementById('intro');
+  var trasIntro = [];
+  var introFuera = !intro;
+  /* Las escrituras que deben esperar a que se vaya la cortinilla usan esta cola */
+  function alSalirIntro(fn) { if (introFuera) { fn(); } else { trasIntro.push(fn); } }
+  if (intro) {
+    var inicioIntro = Date.now();
+    var cerrarIntro = function () {
+      if (introFuera) { return; }
+      introFuera = true;
+      intro.classList.add('is-fuera');
+      setTimeout(function () {
+        trasIntro.forEach(function (f) { f(); });
+        trasIntro = [];
+        if (intro.parentNode) { intro.parentNode.removeChild(intro); }
+      }, 700);
+    };
+    var alCargar = function () {
+      setTimeout(cerrarIntro, Math.max(0, 1200 - (Date.now() - inicioIntro)));
+    };
+    if (document.readyState === 'complete') { alCargar(); }
+    else { window.addEventListener('load', alCargar); }
+    setTimeout(cerrarIntro, 3000);
+  }
 
   /* ---------- 1. Menú móvil ---------- */
   var btn = document.getElementById('menu-btn');
@@ -122,7 +154,7 @@
     if (reduce) { return; }   /* texto completo, sin escritura */
     if (el.closest('.hero')) {
       /* El H1 de la portada se escribe al cargar la página, tras el destello de entrada */
-      setTimeout(function () { encolarMaquina(el); }, 600);
+      alSalirIntro(function () { setTimeout(function () { encolarMaquina(el); }, 200); });
     } else if (el.classList.contains('agua-eslogan')) {
       /* El eslogan del agua arranca al ver la banda; al terminar, la pista "Toca el agua" */
       observarUnaVez(el, function () {
@@ -173,7 +205,7 @@
   var revelables = document.querySelectorAll('.reveal');
   var escalares = document.querySelectorAll(
     '.stats div,.checks li,.chips li,.contacto-datos li,' +
-    '.rooms .room,.tarifas .tarifa,.dos .tarjeta,.tres article'
+    '.rooms .room,.tarifas .tarifa,.dos .tarjeta,.tres article,.faq-item'
   );
   if (reduce || !('IntersectionObserver' in window)) {
     revelables.forEach(function (el) { el.classList.add('is-visible'); });
@@ -326,6 +358,10 @@
   var hero = document.querySelector('.hero');
   var seccionesOscuras = document.querySelectorAll('.seccion--verde,.agua,.site-footer');
   var pendiente = false;
+  var diaLista = document.getElementById('dia');
+  var volverBtn = document.getElementById('volver-arriba');
+  var volverAro = document.getElementById('volver-progreso');
+  var CIRC = 2 * Math.PI * 21;   /* perímetro del anillo (r = 21) */
 
   function alDesplazar() {
     var y = window.scrollY;
@@ -350,6 +386,19 @@
       if (r.top <= cy && r.bottom >= cy) { fondoOscuro = true; break; }
     }
     document.documentElement.setAttribute('data-fondo', fondoOscuro ? 'oscuro' : 'claro');
+    /* Línea de tiempo "Un día": la línea dorada crece según avanza la lectura */
+    if (diaLista) {
+      var rd = diaLista.getBoundingClientRect();
+      var pd = (window.innerHeight * 0.6 - rd.top) / (rd.height || 1);
+      diaLista.style.setProperty('--p', Math.max(0, Math.min(1, pd)).toFixed(4));
+    }
+    /* Volver arriba: aparece tras 600 px y el anillo marca el progreso total */
+    if (volverBtn) {
+      var totalVolver = document.documentElement.scrollHeight - window.innerHeight;
+      var pv = totalVolver > 0 ? y / totalVolver : 0;
+      volverBtn.classList.toggle('is-visible', y > 600);
+      if (volverAro) { volverAro.style.strokeDashoffset = (CIRC * (1 - Math.min(1, pv))).toFixed(2); }
+    }
     if (!reduce && !pendiente) {
       pendiente = true;
       requestAnimationFrame(function () { pendiente = false; actualizarParallax(); });
@@ -451,7 +500,7 @@
   }
 
   /* ---------- 12. Formulario sin backend ---------- */
-  var CORREO_HOTEL = '[correo del hotel]';
+  var CORREO_HOTEL = 'reservas@hotelsenses.es';
   var form = document.getElementById('form-reserva');
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -473,6 +522,100 @@
       window.location.href = 'mailto:' + CORREO_HOTEL +
         '?subject=' + encodeURIComponent(asunto) +
         '&body=' + encodeURIComponent(cuerpo);
+    });
+  }
+
+  /* ---------- 13. Preguntas frecuentes (acordeón; la altura la anima el CSS) ---------- */
+  document.querySelectorAll('.faq-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var abierta = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', abierta ? 'false' : 'true');
+      b.closest('.faq-item').classList.toggle('is-abierta', !abierta);
+    });
+  });
+
+  /* ---------- 14. Sonido ambiente del mar ----------
+     Opcional y apagado al entrar. Sin archivos de audio: ruido filtrado con
+     oleaje lento (la luz del filtro y el volumen suben y bajan con LFO). */
+  var sonidoBtn = document.getElementById('sonido-btn');
+  var AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (sonidoBtn && !AudioCtx) { sonidoBtn.style.display = 'none'; }
+  if (sonidoBtn && AudioCtx) {
+    var audio = null;
+    var sonando = false;
+
+    function crearMar(ac) {
+      var largo = ac.sampleRate * 4;
+      var buf = ac.createBuffer(1, largo, ac.sampleRate);
+      var datos = buf.getChannelData(0);
+      for (var i = 0; i < largo; i++) { datos[i] = (Math.random() * 2 - 1) * 0.6; }
+      var ruido = ac.createBufferSource();
+      ruido.buffer = buf;
+      ruido.loop = true;
+      var filtro = ac.createBiquadFilter();
+      filtro.type = 'lowpass';
+      filtro.frequency.value = 500;
+      filtro.Q.value = 0.8;
+      /* Oleaje de filtro: la luz sube y baja cada ~7 s */
+      var lfoFiltro = ac.createOscillator();
+      lfoFiltro.frequency.value = 1 / 7;
+      var profFiltro = ac.createGain();
+      profFiltro.gain.value = 320;
+      lfoFiltro.connect(profFiltro);
+      profFiltro.connect(filtro.frequency);
+      /* Oleaje de volumen: cada ola crece y se retira en ~9 s */
+      var olas = ac.createGain();
+      olas.gain.value = 0.22;
+      var lfoOlas = ac.createOscillator();
+      lfoOlas.frequency.value = 1 / 9;
+      var profOlas = ac.createGain();
+      profOlas.gain.value = 0.18;
+      lfoOlas.connect(profOlas);
+      profOlas.connect(olas.gain);
+      /* Master: fundido de entrada y salida */
+      var master = ac.createGain();
+      master.gain.value = 0;
+      ruido.connect(filtro);
+      filtro.connect(olas);
+      olas.connect(master);
+      master.connect(ac.destination);
+      ruido.start();
+      lfoFiltro.start();
+      lfoOlas.start();
+      return master;
+    }
+
+    sonidoBtn.addEventListener('click', function () {
+      /* El contexto de audio nace con el primer clic (los navegadores lo exigen) */
+      if (!audio) {
+        var ac = new AudioCtx();
+        audio = { ctx: ac, master: crearMar(ac) };
+      }
+      sonando = !sonando;
+      var t = audio.ctx.currentTime;
+      audio.master.gain.cancelScheduledValues(t);
+      if (sonando) {
+        audio.ctx.resume();
+        audio.master.gain.setTargetAtTime(0.5, t, 1.1);
+      } else {
+        audio.master.gain.setTargetAtTime(0, t, 0.35);
+        setTimeout(function () { if (!sonando && audio) { audio.ctx.suspend(); } }, 1500);
+      }
+      sonidoBtn.setAttribute('aria-pressed', sonando ? 'true' : 'false');
+      sonidoBtn.classList.toggle('is-sonando', sonando);
+    });
+
+    /* En una pestaña oculta el mar se calla y vuelve al mostrarla */
+    document.addEventListener('visibilitychange', function () {
+      if (!audio || !sonando) { return; }
+      if (document.hidden) { audio.ctx.suspend(); } else { audio.ctx.resume(); }
+    });
+  }
+
+  /* ---------- 15. Volver arriba ---------- */
+  if (volverBtn) {
+    volverBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
 })();
