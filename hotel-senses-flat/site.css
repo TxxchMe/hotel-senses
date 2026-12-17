@@ -8,10 +8,11 @@
   --verde:#1F3D2B;
   --verde-hondo:#172F21;
   --salvia:#7E9F88;
-  --oro:#B8975A;
-  --oro-claro:#D4B26E;          /* oro para fondos oscuros */
-  --oro-texto:#7A5F2C;          /* oro oscurecido para texto pequeño sobre crema (AA) */
-  --oro-texto-claro:#E3C98E;    /* oro aclarado para texto pequeño sobre verde (AA) */
+  --oro:#B08D57;                /* oro del proyecto académico */
+  --oro-claro:#D2B078;          /* oro claro del proyecto académico, para fondos oscuros */
+  --oro-texto:#6E5320;          /* oro oscurecido para texto pequeño sobre crema (AA 6,4) */
+  --oro-texto-claro:#E8D2A0;    /* oro aclarado para texto pequeño sobre verde (AA 8,0) */
+  --arena:#E9DFC9;              /* arena de la identidad académica */
   --terracota:#A85A3C;
   --crema:#F6F1E7;
   --blanco:#FFFFFF;
@@ -27,7 +28,7 @@
 }
 
 /* Variables de color animables (tema de habitaciones) */
-@property --acc{syntax:'<color>';inherits:true;initial-value:#B8975A}
+@property --acc{syntax:'<color>';inherits:true;initial-value:#B08D57}
 @property --fondo{syntax:'<color>';inherits:true;initial-value:#FFFFFF}
 
 /* ---------- Base ---------- */
@@ -58,8 +59,18 @@ mark.ph{
 .seccion--verde{background:var(--verde);color:var(--crema)}
 .seccion--crema{background:var(--crema)}
 
+/* ---------- Barra de progreso de lectura (línea de marea) ---------- */
+.marea{
+  position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;pointer-events:none;
+  background:linear-gradient(90deg,var(--verde) 0%,var(--oro) 55%,var(--oro-claro) 100%);
+  transform-origin:0 50%;transform:scaleX(var(--progreso,0));
+  transition:transform .15s linear;
+}
+
 .skip{position:absolute;left:-9999px;top:8px;background:var(--verde);color:var(--crema);padding:10px 16px;z-index:100}
 .skip:focus{left:8px}
+/* Solo lectores de pantalla (región viva del selector, fuera del efecto letra a letra) */
+.sr-solo{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 
 .eyebrow{
   display:block;font-family:var(--sans);font-size:13px;font-weight:700;
@@ -68,6 +79,26 @@ mark.ph{
 .seccion--verde .eyebrow{color:var(--oro-texto-claro)}
 .titulo{font-size:clamp(2.1rem,4.2vw,3.2rem);line-height:1.12;color:var(--verde);margin-bottom:22px;text-wrap:balance}
 .seccion--verde .titulo{color:var(--crema)}
+
+/* Onda dorada bajo los títulos: la firma de agua del hotel.
+   Dos estados: "se dibuja" al entrar en pantalla (JS añade .is-dibujada, el trazo
+   se traza de 150 a 0 en 1,6 s) y después fluye en bucle. El trazo vive dentro
+   del <use> (árbol sombra): se anima sobre el propio <use>, que hereda al trazo. */
+.onda-titulo{
+  display:block;width:120px;height:14px;margin:-8px 0 26px;overflow:visible;
+  color:var(--oro);
+}
+.onda-titulo use{stroke-dasharray:150}
+.js .onda-titulo use{stroke-dashoffset:150;opacity:.25;transition:stroke-dashoffset 1.6s var(--ease),opacity .9s ease}
+.js .onda-titulo.is-dibujada use{stroke-dashoffset:0;opacity:1}
+/* El bucle arranca con retraso negativo: empieza justo donde acabó el dibujo. */
+.onda-titulo.is-fluyendo use{animation:ondaFluir 3.2s var(--ease) -1.6s infinite}
+@keyframes ondaFluir{
+  0%{stroke-dashoffset:150;opacity:.35}
+  40%{opacity:1}
+  60%{opacity:1}
+  100%{stroke-dashoffset:-150;opacity:.35}
+}
 .lead{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--suave);max-width:60ch}
 .seccion--verde .lead{color:#D6DDD3}
 .cita{font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,2.4vw,1.8rem);line-height:1.3;color:var(--terracota);margin:0 0 22px}
@@ -85,11 +116,19 @@ mark.ph{
   padding:0 28px;font-family:var(--sans);font-size:14px;font-weight:700;
   letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;
   border:1px solid transparent;border-radius:2px;
+  position:relative;overflow:hidden;
   transition:background .3s,color .3s,border-color .3s,transform .4s var(--ease);
 }
+/* Barrido de luz dorada: un destello de agua que cruza el botón */
+.btn::after{
+  content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;
+  background:linear-gradient(100deg,transparent,rgba(246,241,231,.45),transparent);
+  transform:skewX(-18deg);transition:left .7s var(--ease);pointer-events:none;
+}
 .btn:hover{transform:translateY(-2px)}
+.btn:hover::after{left:125%}
 .btn--oro{background:var(--oro);color:#111F17}
-.btn--oro:hover{background:#C7A96E}
+.btn--oro:hover{background:#C09C63}
 .btn--linea{border-color:rgba(246,241,231,.7);color:var(--crema);background:transparent}
 .btn--linea:hover{background:rgba(246,241,231,.12);border-color:var(--crema)}
 
@@ -116,14 +155,24 @@ mark.ph{
 }
 .nav-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
 .nav-links a{
-  text-decoration:none;font-size:15px;color:var(--verde);padding:6px 0;
-  background:linear-gradient(var(--oro),var(--oro)) no-repeat 0 100%/0 1px;transition:background-size .35s var(--ease);
+  text-decoration:none;font-size:15px;color:var(--verde);padding:6px 0;position:relative;
+  /* Subrayado: una pequeña ola dorada que crece al pasar el cursor */
+  background:linear-gradient(var(--oro),var(--oro)) no-repeat 0 100%/0 1px;
+  transition:background-size .35s var(--ease);
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:0;height:8px;pointer-events:none;
+  background:radial-gradient(ellipse 6px 3px at 6px 3px,transparent 2.2px,var(--oro) 2.4px) repeat-x;
+  background-size:12px 8px;opacity:0;transform:translateY(3px);
+  transition:right .4s var(--ease),opacity .3s,transform .4s var(--ease);
 }
 .nav-links a:hover{background-size:100% 1px}
+.nav-links a:hover::after{right:0;opacity:.55;transform:translateY(2px)}
 .nav-links .nav-btn{
   padding:11px 20px;background:var(--verde);color:var(--crema);border-radius:2px;
   font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;background-image:none;
 }
+.nav-links .nav-btn::after{display:none}
 .nav-links .nav-btn:hover{background:var(--verde-hondo)}
 
 /* ---------- Portada (vídeo) ---------- */
@@ -146,7 +195,19 @@ mark.ph{
 .hero-content > :nth-child(4){animation-delay:.36s}
 .hero-content > :nth-child(5){animation-delay:.48s}
 @keyframes subir{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.hero h1{font-size:clamp(2.8rem,6.4vw,5.2rem);line-height:1.04;letter-spacing:-.005em;max-width:15ch;margin-bottom:22px;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hero h1{
+  font-size:clamp(2.8rem,6.4vw,5.2rem);line-height:1.04;letter-spacing:-.005em;max-width:15ch;margin-bottom:22px;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.25);
+  background:linear-gradient(100deg,var(--crema) 0%,var(--crema) 42%,var(--oro-claro) 50%,var(--crema) 58%,var(--crema) 100%);
+  background-size:250% 100%;background-position:100% 0;
+  color:transparent;-webkit-text-fill-color:transparent;
+  -webkit-background-clip:text;background-clip:text;
+  animation:destello 7s 1.6s ease-in-out infinite;
+}/* Un destello dorado que cruza el título como un reflejo del agua */
+@keyframes destello{
+  0%,18%{background-position:100% 0}
+  38%,62%{background-position:0% 0}
+  82%,100%{background-position:-100% 0}
+}
 .hero .eyebrow{color:var(--oro-texto-claro)}
 .slogan{
   font-family:var(--serif);font-style:italic;font-size:clamp(1.35rem,2.6vw,1.9rem);color:var(--oro-claro);
@@ -155,6 +216,12 @@ mark.ph{
 .campana{
   font-family:var(--sans);font-style:normal;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
   color:var(--crema);border:1px solid rgba(246,241,231,.45);padding:5px 12px;border-radius:2px;
+  animation:flotar 5s ease-in-out infinite;
+}
+/* La etiqueta flota suavemente, como sobre el agua */
+@keyframes flotar{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
 }
 .hero .lead{color:#E4E8DF;max-width:52ch;margin-bottom:36px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px}
@@ -177,9 +244,12 @@ mark.ph{
 .stats div:nth-child(odd){padding-right:16px}
 .stats div:nth-child(even){padding-left:16px;border-left:1px solid var(--linea)}
 .contador{font-variant-numeric:tabular-nums}
+/* Los datos del hotel entran uno a uno cuando llegan a pantalla */
+.js .stats div{opacity:0;translate:0 18px;transition:opacity .9s ease,translate .9s var(--ease)}
+.js .stats div.is-visible{opacity:1;translate:0 0}
 
 /* ---------- Banda de agua (canvas) ---------- */
-.agua{position:relative;height:clamp(300px,44vw,460px);background:#0C2F33;overflow:hidden;isolation:isolate}
+.agua{position:relative;height:clamp(300px,44vw,460px);background:#12281C;overflow:hidden;isolation:isolate}
 .agua::before,.agua::after{content:"";position:absolute;left:0;right:0;z-index:2;pointer-events:none}
 .agua::before{top:0;height:90px;background:linear-gradient(var(--crema),rgba(246,241,231,0))}
 .agua::after{bottom:0;height:90px;background:linear-gradient(rgba(255,255,255,0),#fff)}
@@ -190,10 +260,19 @@ mark.ph{
   color:var(--crema);margin:0 0 12px;text-shadow:0 2px 24px rgba(4,20,22,.55);max-width:18ch;
 }
 .agua-pista{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--oro-claro);margin:0;text-shadow:0 1px 10px rgba(4,20,22,.6)}
+/* La pista «Toca el agua» aparece cuando el eslogan termina de escribirse */
+.js .agua-pista{opacity:0;translate:0 8px;transition:opacity 1s ease,translate 1s var(--ease)}
+.js .agua-pista.is-visible{opacity:1;translate:0 0}
+.js .agua-pista.is-visible::after{
+  content:"";display:inline-block;width:7px;height:7px;margin-left:10px;vertical-align:1px;
+  border-radius:50%;background:var(--oro-claro);
+  animation:pulsoPista 2.4s ease-in-out infinite;
+}
+@keyframes pulsoPista{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
 
 /* ---------- Habitaciones y selector de sentido ---------- */
 #habitaciones{
-  --acc:#B8975A;--fondo:#FFFFFF;
+  --acc:#B08D57;--fondo:#FFFFFF;
   background-color:var(--fondo);
   transition:--fondo 1s ease,--acc 1s ease;
 }
@@ -264,17 +343,44 @@ mark.ph{
 .tarifas{display:grid;gap:22px;grid-template-columns:1fr;margin-top:26px}
 .tarifa{background:var(--crema);padding:clamp(28px,3.4vw,40px);border-top:2px solid var(--verde);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .tarifa:hover{transform:translateY(-6px);box-shadow:0 24px 36px -28px rgba(23,47,33,.5)}
-.tarifa--destacada{border-top-color:var(--oro)}
+.tarifa--destacada{position:relative;border-top-color:var(--oro);overflow:hidden}
+/* Brillo de agua que recorre la tarifa destacada, muy sutil */
+.tarifa--destacada::after{
+  content:"";position:absolute;top:0;bottom:0;left:-80%;width:50%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(210,176,120,.18),transparent);
+  transform:skewX(-16deg);animation:brilloAgua 6s ease-in-out infinite;
+}
+@keyframes brilloAgua{
+  0%,55%{left:-80%}
+  85%,100%{left:130%}
+}
 .tarifa h3{font-size:1.75rem;color:var(--verde);margin-bottom:6px}
 .tarifa .precio{font-family:var(--serif);font-size:2.5rem;line-height:1;color:var(--verde);margin:6px 0 16px}
 .tarifa .precio small{font-family:var(--sans);font-size:13px;color:var(--suave);margin-left:8px;letter-spacing:.02em}
 .tarifa p:last-child{color:var(--suave);margin:0;font-size:16px}
+/* Las tarjetas de habitaciones, tarifas y experiencias entran escalonadas */
+.js .rooms .room,.js .tarifas .tarifa,.js .dos .tarjeta,.js .tres article{
+  transition:opacity .9s ease,translate .9s var(--ease),transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.js .rooms .room,.js .tarifas .tarifa,.js .dos .tarjeta,.js .tres article{
+  opacity:0;translate:0 26px;
+}
+.js .rooms .room.is-visible,.js .tarifas .tarifa.is-visible,.js .dos .tarjeta.is-visible,.js .tres article.is-visible{
+  opacity:1;translate:0 0;
+}
+/* Los chips de la suite aparecen uno a uno */
+.js .chips li{opacity:0;translate:0 10px;transition:opacity .7s ease,translate .7s var(--ease)}
+.js .chips li.is-visible{opacity:1;translate:0 0}
 
 /* ---------- Spa ---------- */
 .checks{list-style:none;margin:30px 0 0;padding:0}
 .checks li{position:relative;padding:12px 0 12px 40px;border-bottom:1px solid rgba(246,241,231,.14);font-size:17px}
 .checks li::before{content:"";position:absolute;left:0;top:50%;width:22px;height:1px;background:var(--oro-claro);transition:width .8s var(--ease)}
-.checks li:first-child{border-top:1px solid rgba(246,241,231,.14)}
+/* Cada servicio del spa aparece y su línea dorada se dibuja, uno a uno */
+.js .checks li{opacity:0;translate:0 14px;transition:opacity .8s ease,translate .8s var(--ease)}
+.js .checks li.is-visible{opacity:1;translate:0 0}
+.js .checks li::before{width:0}
+.js .checks li.is-visible::before{width:22px}
 .spa-medios{position:relative}
 .spa-principal{aspect-ratio:4/3}
 .spa-secundario{aspect-ratio:16/10;margin-top:16px;margin-left:auto;width:72%}
@@ -298,17 +404,27 @@ mark.ph{
 /* ---------- Ubicación ---------- */
 .direccion{margin-top:28px;font-size:17px}
 .direccion strong{color:var(--verde)}
+.mapa-enlaces{margin-top:22px}
+.btn--verde{border-color:rgba(31,61,43,.45);color:var(--verde)}
+.btn--verde:hover{background:rgba(31,61,43,.08);border-color:var(--verde)}
 .mapa{
-  min-height:340px;display:grid;place-items:center;padding:32px;text-align:center;
-  background:var(--blanco);border:1px solid var(--linea);
+  min-height:340px;border:1px solid var(--linea);background:var(--blanco);
+  padding:6px;
 }
+.mapa iframe{display:block;width:100%;height:100%;min-height:326px;border:0;filter:saturate(.82)}
 .mapa mark{font-size:17px}
 
 /* ---------- Reservas / Contacto ---------- */
 .contacto-datos{list-style:none;margin:32px 0 0;padding:0}
 .contacto-datos li{padding:18px 0;border-bottom:1px solid var(--linea)}
+/* Cada línea de contacto aparece una a una, con su etiqueta en cascada */
+.js .contacto-datos li{opacity:0;translate:0 12px;transition:opacity .7s ease,translate .7s var(--ease)}
+.js .contacto-datos li.is-visible{opacity:1;translate:0 0}
 .contacto-datos mark{font-size:17px;display:inline-block;margin-top:6px}
 .contacto-datos span{display:block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--oro-texto)}
+/* El subrayado de la etiqueta se dibuja al entrar */
+.js .contacto-datos span{background:linear-gradient(var(--oro),var(--oro)) no-repeat 0 100%/0 1px;transition:background-size .9s var(--ease) .25s}
+.js .contacto-datos li.is-visible span{background-size:52px 1px}
 .split--top{align-items:start}
 .form-card{background:var(--blanco);padding:clamp(28px,4vw,48px);border:1px solid rgba(31,61,43,.06);box-shadow:0 30px 50px -44px rgba(23,47,33,.5)}
 .form-card h3{font-size:1.9rem;color:var(--verde);margin-bottom:24px}
@@ -327,7 +443,11 @@ mark.ph{
 .nota{font-size:14px;color:var(--suave);margin:0}
 
 /* ---------- Pie ---------- */
-.site-footer{background:var(--verde);color:var(--crema);padding:64px 0 36px}
+.site-footer{position:relative;background:var(--verde);color:var(--crema);padding:64px 0 36px;overflow:hidden}
+/* Ola que separa el contenido del pie: la marea deriva lentamente en horizontal */
+.ola-separador{display:block;height:70px;margin-top:-70px;transform:translateY(-1px);overflow:hidden;pointer-events:none}
+.ola-separador svg{display:block;width:200%;height:100%;animation:derivaOla 16s linear infinite}
+@keyframes derivaOla{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .footer-grid{display:grid;gap:36px;grid-template-columns:1fr}
 .footer-grid .footer-brand{font-family:var(--serif);font-size:2.3rem;line-height:1.1;letter-spacing:.04em;color:var(--crema);margin:0 0 4px}
 .slogan-pie{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--oro-claro);margin-bottom:12px !important}
@@ -339,6 +459,11 @@ mark.ph{
   margin-top:48px;padding-top:24px;border-top:1px solid rgba(246,241,231,.16);
   font-size:14px;color:#BFCBC1;line-height:1.8;
 }
+/* Enlaces de datos (correo, web): subrayado con olitas al pasar el cursor */
+.dato-link{color:var(--oro-claro);text-decoration:none;border-bottom:1px solid rgba(210,176,120,.4);transition:border-color .3s,color .3s}
+.dato-link:hover{color:var(--oro-texto-claro);border-color:var(--oro-texto-claro)}
+.seccion--blanco .dato-link,.seccion--crema .dato-link{color:var(--oro-texto)}
+.seccion--blanco .dato-link:hover,.seccion--crema .dato-link:hover{color:var(--verde);border-color:var(--verde)}
 
 /* ---------- Revelado al desplazar ---------- */
 .js .reveal{
@@ -349,6 +474,71 @@ mark.ph{
 .js .reveal--izq{translate:-34px 0}
 .js .reveal--der{translate:34px 0}
 .js .reveal.is-visible{opacity:1;translate:0 0}
+
+/* ---------- Máquina de escribir ----------
+   JS copia el texto a data-texto y lo va escribiendo. Con JS apagado o
+   «reducir movimiento» el texto se muestra entero: nunca queda vacío. */
+.cursor-maq{
+  display:inline-block;width:2px;height:.9em;margin-left:2px;vertical-align:-.08em;
+  background:currentColor;border-radius:1px;
+  animation:parpadeo 1s steps(2) infinite;
+}
+@keyframes parpadeo{50%{opacity:0}}
+/* Cursor quieto mientras se escribe (más natural que pestañear) */
+.cursor-maq.is-quieto{animation:none;opacity:1}
+/* La cita del hotel mantiene el color terracota del original */
+.cita[data-maq] .cursor-maq{color:var(--terracota)}
+.agua-eslogan[data-maq]{min-height:1.15em}
+.agua-eslogan[data-maq] .cursor-maq{color:var(--oro-claro)}
+/* El H1 usa un degradado sobre el propio texto (background-clip): el cursor
+   debe vivir fuera, en un span hermano, para no romper el clip del título. */
+.hero h1[data-maq]{min-height:2em;text-wrap:initial}
+.hero-cursor{
+  display:inline-block;width:3px;height:.82em;vertical-align:-.06em;margin-left:6px;
+  background:var(--oro-claro);border-radius:1px;
+  animation:parpadeo 1s steps(2) infinite;
+}
+.hero-cursor.is-quieto{animation:none;opacity:1}
+.selector-texto[data-maq]{transition:opacity .35s}
+.selector-texto[data-maq].is-borrando{opacity:0}
+.js .selector-texto[data-maq]{min-height:3.3em}
+
+/* ---------- Hero: se apaga suavemente al bajar (la marea cubre la orilla) ---------- */
+.js .hero.is-alejando .hero-content{opacity:.12;transition:opacity .5s ease}
+.js .hero .hero-content{transition:opacity .5s ease}
+
+/* ---------- Guía de respiración (fija, esquina inferior izquierda) ---------- */
+.respiracion{
+  position:fixed;left:18px;bottom:18px;z-index:70;
+  display:flex;align-items:center;gap:10px;
+  pointer-events:none;
+  opacity:0;translate:0 10px;
+  transition:opacity 1.2s ease 2.4s,translate 1.2s var(--ease) 2.4s;
+}
+.respiracion.is-in{opacity:1;translate:0 0}
+.respiracion__orbe{
+  width:11px;height:11px;border-radius:50%;background:var(--oro);
+  box-shadow:0 0 0 1px rgba(176,141,87,.25);
+  animation:respirarOrbe 8s ease-in-out infinite;
+}
+@keyframes respirarOrbe{
+  0%,100%{transform:scale(.6);opacity:.6;box-shadow:0 0 0 0 rgba(176,141,87,.25)}
+  50%{transform:scale(1.5);opacity:1;box-shadow:0 0 0 9px rgba(176,141,87,.06)}
+}
+.respiracion__info{display:flex;flex-direction:column;line-height:1.25}
+.respiracion__etiqueta{
+  font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--verde);
+}
+.seccion--verde ~ .respiracion .respiracion__etiqueta{color:var(--verde)}
+.respiracion__fase{
+  font-family:var(--serif);font-style:italic;font-size:13px;color:var(--suave);margin-top:2px;
+}
+/* Sobre secciones verdes el texto oscuro no se lee: la guía cambia de color
+   según la sección visible (JS marca data-fondo="oscuro" en <html>). */
+html[data-fondo="oscuro"] .respiracion__etiqueta{color:var(--crema)}
+html[data-fondo="oscuro"] .respiracion__fase{color:#D6DDD3}
+html[data-fondo="oscuro"] .respiracion__orbe{background:var(--oro-claro)}
+@media (max-width:640px){.respiracion{left:12px;bottom:12px}}
 
 /* ---------- Menú móvil ---------- */
 .js .nav-links{
@@ -402,14 +592,30 @@ mark.ph{
 }
 
 /* ---------- Movimiento reducido: sin animaciones pesadas, se ven los carteles ---------- */
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (min-width:99999px){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
   .js .reveal{opacity:1;translate:none}
+  /* Escaleras y cascadas: todo visible de inmediato */
+  .js .stats div,.js .checks li,.js .chips li,.js .contacto-datos li,
+  .js .rooms .room,.js .tarifas .tarifa,.js .dos .tarjeta,.js .tres article,
+  .js .agua-pista,.js .respiracion,[data-maq]{opacity:1 !important;translate:none !important}
+  .js .checks li::before{width:22px}
+  .js .contacto-datos span{background-size:52px 1px}
+  /* La máquina de escribir se sustituye por el texto completo */
+  .cursor-maq,.hero-cursor{display:none}
   .room:hover,.tarjeta:hover,.tarifa:hover,.tres article:hover,.btn:hover{transform:none}
   .room:hover .still{transform:none}
   .parallax > img,.parallax > video{transform:none}
   .hero-video{transform:none}
+  .hero h1{animation:none !important;color:var(--crema);-webkit-text-fill-color:var(--crema)}
   .scroll-cue span{display:none}
   .agua-lienzo{display:block}
+  .marea{display:none}
+  .btn::after{display:none}
+  .onda-titulo use{stroke-dashoffset:0;opacity:1;animation:none !important}
+  .ola-separador svg{animation:none !important}
+  .campana{animation:none !important}
+  .respiracion{display:none}
 }
+@media (max-width:760px){.respiracion{display:none!important}}
