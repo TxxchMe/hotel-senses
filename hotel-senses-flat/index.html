@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Senses · Hotel boutique sensorial en Puerto de Sagunto</title>
+<meta name="description" content="Hotel Senses: hotel boutique de cuatro estrellas frente al mar, en Puerto de Sagunto (Valencia). Habitaciones temáticas, spa y gastronomía para despertar los sentidos.">
+<meta name="theme-color" content="#1F3D2B">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lato:wght@400;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="skip" href="#principal">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#inicio" aria-label="Hotel Senses, ir al inicio">
+      <img src="logo.png" alt="Hotel Senses" width="335" height="216">
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" id="menu-btn">Menú</button>
+    <nav aria-label="Principal">
+      <ul class="nav-links" id="menu">
+        <li><a href="#el-hotel">El hotel</a></li>
+        <li><a href="#habitaciones">Habitaciones</a></li>
+        <li><a href="#spa">Spa</a></li>
+        <li><a href="#gastronomia">Gastronomía</a></li>
+        <li><a href="#experiencias">Experiencias</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+        <li><a class="nav-btn" href="#reservas">Reservar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="principal">
+
+  <!-- Portada: vídeo de fondo -->
+  <section class="hero" id="inicio" aria-labelledby="titulo-portada">
+    <div class="hero-media">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="poster_c01.jpg" aria-hidden="true">
+        <source src="c01.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-velo" aria-hidden="true"></div>
+    <canvas class="hero-particulas" aria-hidden="true"></canvas>
+    <div class="wrap hero-content">
+      <span class="eyebrow">Hotel boutique sensorial · Puerto de Sagunto</span>
+      <h1 id="titulo-portada">Despierta tus sentidos frente al mar</h1>
+      <p class="slogan">Donde cada momento se siente <span class="campana">Vienes a sentir</span></p>
+      <p class="lead">Cuatro estrellas, veintidós habitaciones temáticas y una estancia pensada para ver, oír, oler, tocar y saborear de otra manera.</p>
+      <div class="hero-actions">
+        <a class="btn btn--oro" href="#reservas">Reservar</a>
+        <a class="btn btn--linea" href="#el-hotel">Descubrir el hotel</a>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#el-hotel" aria-label="Bajar a El hotel"><span></span></a>
+  </section>
+
+  <!-- El hotel -->
+  <section class="seccion seccion--crema" id="el-hotel" aria-labelledby="t-hotel">
+    <div class="wrap split">
+      <div class="reveal reveal--izq">
+        <span class="eyebrow">El hotel</span>
+        <h2 class="titulo" id="t-hotel">Un hotel que se vive con todos los sentidos</h2>
+        <p class="cita">«No vienes a dormir, vienes a sentir».</p>
+        <p class="lead">Hotel Senses es un hotel boutique de cuatro estrellas en primera línea de mar, en Puerto de Sagunto. Cada espacio está diseñado para despertar la percepción: la luz, los aromas, las texturas y los sonidos forman parte de la estancia.</p>
+        <p class="lead">Sus veintidós habitaciones se reparten en cuatro plantas, y cada una propone un ambiente distinto para que cada visita sea diferente.</p>
+        <dl class="stats">
+          <div><dt><span class="contador" data-count="4">4</span></dt><dd>estrellas</dd></div>
+          <div><dt><span class="contador" data-count="22">22</span></dt><dd>habitaciones</dd></div>
+          <div><dt><span class="contador" data-count="6">6</span></dt><dd>temáticas</dd></div>
+          <div><dt><span class="contador" data-count="1">1</span></dt><dd>spa</dd></div>
+        </dl>
+      </div>
+      <div class="media media--alto reveal reveal--der parallax" data-parallax>
+        <video data-view muted loop playsinline preload="none" poster="poster_c05.jpg" aria-hidden="true">
+          <source src="c05.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banda de agua sensorial (canvas) -->
+  <section class="agua" aria-label="Banda de agua interactiva">
+    <canvas class="agua-lienzo" aria-hidden="true"></canvas>
+    <div class="agua-texto">
+      <p class="agua-eslogan">Donde cada momento se siente</p>
+      <p class="agua-pista">Toca el agua</p>
+    </div>
+  </section>
+
+  <!-- Habitaciones -->
+  <section class="seccion seccion--blanco" id="habitaciones" aria-labelledby="t-habitaciones" data-theme="calma">
+    <div class="wrap">
+      <div class="cabecera-seccion reveal">
+        <span class="eyebrow">Habitaciones temáticas</span>
+        <h2 class="titulo" id="t-habitaciones">Seis mundos para descansar</h2>
+        <p class="lead">Cada habitación está construida alrededor de una sensación. Elige la que mejor encaje con el momento que quieres vivir.</p>
+      </div>
+
+      <div class="selector reveal">
+        <p class="selector-titulo">Elige tu sentido</p>
+        <div class="selector-botones" role="group" aria-label="Elige tu sentido">
+          <button type="button" data-tema="calma" aria-pressed="true" data-texto="Silencio, brisa y tonos azules. Una habitación para bajar el ritmo y dejar que el mar marque la pauta.">Calma <small>oído</small></button>
+          <button type="button" data-tema="naturaleza" aria-pressed="false" data-texto="Madera, musgo y plantas. Aromas frescos y una luz cálida que invita a respirar hondo.">Naturaleza <small>olfato</small></button>
+          <button type="button" data-tema="misterio" aria-pressed="false" data-texto="Penumbra, velas y libros antiguos. Tonos profundos para una estancia íntima y sugerente.">Misterio <small>vista</small></button>
+          <button type="button" data-tema="pasion" aria-pressed="false" data-texto="Terciopelo, granates y dorados. Texturas cálidas pensadas para los momentos de intimidad.">Pasión <small>tacto</small></button>
+          <button type="button" data-tema="universo" aria-pressed="false" data-texto="Tonos azul noche, luz tenue regulable y vistas al mar al anochecer. Una sensación de calma profunda.">Universo <small>equilibrio</small></button>
+          <button type="button" data-tema="renovacion" aria-pressed="false" data-texto="Luz natural, colores claros y energía. Una habitación para empezar de nuevo, con sabor a mañana.">Renovación <small>gusto</small></button>
+        </div>
+        <p class="selector-texto" aria-live="polite">Silencio, brisa y tonos azules. Una habitación para bajar el ritmo y dejar que el mar marque la pauta.</p>
+      </div>
+
+      <div class="rooms">
+        <article class="room reveal" data-room="calma" id="hab-calma">
+          <div class="media">
+            <img class="still" src="room_calma.jpg" alt="Habitación Calma con cama de lino azul, puerta de arco abierta hacia el mar y vigas de madera al techo" loading="lazy" width="1376" height="768">
+            <video class="clip" muted loop playsinline preload="none" aria-hidden="true">
+              <source src="c03.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="room-body">
+            <span class="sentido">Sentido: oído</span>
+            <h3>Calma</h3>
+            <p>Silencio, brisa y tonos azules. Una habitación para bajar el ritmo y dejar que el mar marque la pauta.</p>
+          </div>
+        </article>
+
+        <article class="room reveal" data-room="naturaleza" id="hab-naturaleza">
+          <div class="media">
+            <img class="still" src="room_naturaleza.jpg" alt="Habitación Naturaleza con un muro de musgo iluminado, madera clara, helechos colgantes y una gran ventana hacia las palmeras" loading="lazy" width="1376" height="768">
+            <video class="clip" muted loop playsinline preload="none" aria-hidden="true">
+              <source src="c11.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="room-body">
+            <span class="sentido">Sentido: olfato</span>
+            <h3>Naturaleza</h3>
+            <p>Madera, musgo y plantas. Aromas frescos y una luz cálida que invita a respirar hondo.</p>
+          </div>
+        </article>
+
+        <article class="room reveal" data-room="misterio" id="hab-misterio">
+          <div class="media">
+            <img class="still" src="room_misterio.jpg" alt="Habitación Misterio en penumbra, con paredes violetas, cama con dosel oscuro, velas encendidas y una biblioteca con globos terráqueos" loading="lazy" width="1376" height="768">
+            <video class="clip" muted loop playsinline preload="none" aria-hidden="true">
+              <source src="c07.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="room-body">
+            <span class="sentido">Sentido: vista</span>
+            <h3>Misterio</h3>
+            <p>Penumbra, velas y libros antiguos. Tonos profundos para una estancia íntima y sugerente.</p>
+          </div>
+        </article>
+
+        <article class="room reveal" data-room="pasion" id="hab-pasion">
+          <div class="media">
+            <img class="still" src="room_pasion.jpg" alt="Habitación Pasión con textiles granate y dorados, espejos de marco ornamentado, sillón de terciopelo y balcón de arco hacia el mar" loading="lazy" width="1376" height="768">
+            <video class="clip" muted loop playsinline preload="none" aria-hidden="true">
+              <source src="c04.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="room-body">
+            <span class="sentido">Sentido: tacto</span>
+            <h3>Pasión</h3>
+            <p>Terciopelo, granates y dorados. Texturas cálidas pensadas para los momentos de intimidad.</p>
+          </div>
+        </article>
+
+        <article class="room reveal" data-room="universo" id="hab-universo">
+          <div class="media media-universo" role="img" aria-label="Habitación Universo: tono azul noche con una luz suave">
+            <span class="resplandor" aria-hidden="true"></span>
+          </div>
+          <div class="room-body">
+            <span class="sentido">Sentido: equilibrio</span>
+            <h3>Universo</h3>
+            <p>Tonos azul noche, luz tenue regulable y vistas al mar al anochecer. Una sensación de calma profunda.</p>
+          </div>
+        </article>
+
+        <article class="room reveal" data-room="renovacion" id="hab-renovacion">
+          <div class="media">
+            <img class="still" src="room_renovacion.jpg" alt="Habitación Renovación con luz de mañana, cortinas de lino verde claro, esterillas de yoga y un gran ventanal abierto al mar" loading="lazy" width="1376" height="768">
+          </div>
+          <div class="room-body">
+            <span class="sentido">Sentido: gusto</span>
+            <h3>Renovación</h3>
+            <p>Luz natural, colores claros y energía. Una habitación para empezar de nuevo, con sabor a mañana.</p>
+          </div>
+        </article>
+      </div>
+
+      <article class="suite reveal" aria-labelledby="t-suite">
+        <div class="media suite-media">
+          <video data-view muted loop playsinline preload="none" poster="poster_c10.jpg" aria-hidden="true">
+            <source src="c10.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="suite-body">
+          <span class="eyebrow" style="color:var(--oro-claro)">Suite Premium</span>
+          <h3 id="t-suite">Suite con jacuzzi y vistas al mar</h3>
+          <p>La suite más exclusiva del hotel. Un jacuzzi junto a la ventana y vistas directas al mar para una estancia de máximo confort.</p>
+          <ul class="chips" aria-label="Características de la suite">
+            <li>Jacuzzi</li>
+            <li>Vistas al mar</li>
+            <li>4 unidades</li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="tarifas-cabecera reveal">
+        <span class="eyebrow">Tarifas por noche</span>
+      </div>
+      <div class="tarifas">
+        <article class="tarifa reveal">
+          <h3>Essential</h3>
+          <p class="precio"><span class="contador" data-count="99">99</span>&nbsp;€<small>/ noche · IVA incluido</small></p>
+          <p>Habitación doble para escapadas cortas, con luz regulable, aroma y música a elegir, ropa de cama de calidad y acceso a zonas comunes.</p>
+        </article>
+        <article class="tarifa tarifa--destacada reveal">
+          <h3>Experience</h3>
+          <p class="precio"><span class="contador" data-count="139">139</span>&nbsp;€<small>/ noche · IVA incluido</small></p>
+          <p>Nuestra habitación estrella. Temática a elegir, proyecciones, aromas y sonidos personalizados, y desayuno para dos.</p>
+        </article>
+        <article class="tarifa reveal">
+          <h3>Suite Premium</h3>
+          <p class="precio"><span class="contador" data-count="199">199</span>&nbsp;€<small>/ noche · IVA incluido</small></p>
+          <p>Suite más amplia con zona de descanso, experiencia sensorial completa, detalle de bienvenida y desayuno para dos. Perfecta para aniversarios o regalos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spa -->
+  <section class="seccion seccion--verde" id="spa" aria-labelledby="t-spa">
+    <div class="wrap split">
+      <div class="spa-medios reveal reveal--izq">
+        <div class="media spa-principal">
+          <video data-view data-start="4" muted playsinline preload="none" poster="poster_c02.jpg" aria-hidden="true">
+            <source src="c02.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="media spa-secundario">
+          <video data-view muted loop playsinline preload="none" poster="poster_c12.jpg" aria-hidden="true">
+            <source src="c12.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="reveal reveal--der">
+        <span class="eyebrow">Spa y bienestar</span>
+        <h2 class="titulo" id="t-spa">Un refugio para el cuerpo y la mente</h2>
+        <p class="lead">Un espacio para desconectar, con agua, calor y tratamientos pensados para cuidarte.</p>
+        <ul class="checks">
+          <li>Piscina</li>
+          <li>Sauna</li>
+          <li>Baño de vapor</li>
+          <li>Cuatro cabinas de tratamiento, una de ellas para parejas</li>
+          <li>Sala de relajación con vistas al mar</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gastronomía -->
+  <section class="seccion seccion--crema" id="gastronomia" aria-labelledby="t-gastro">
+    <div class="wrap">
+      <div class="media gastro-foto reveal parallax" data-parallax>
+        <video data-view muted loop playsinline preload="none" poster="poster_c09.jpg" aria-hidden="true">
+          <source src="c09.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="cabecera-seccion reveal" style="margin-bottom:48px">
+        <span class="eyebrow">Gastronomía</span>
+        <h2 class="titulo" id="t-gastro">Sabores para disfrutar despacio</h2>
+      </div>
+      <div class="tres">
+        <article class="reveal">
+          <h3>Restaurante</h3>
+          <p>Un comedor sereno y luminoso, con mesas vestidas, para disfrutar cada comida con calma.</p>
+        </article>
+        <article class="reveal">
+          <h3>Bar</h3>
+          <p>Un punto de encuentro para tomar algo antes o después de cenar, con el mismo cuidado por el detalle que el resto del hotel.</p>
+        </article>
+        <article class="reveal">
+          <h3>Terraza</h3>
+          <p>Mesas al aire libre con vistas al mar, para comer o tomar algo al atardecer.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiencias -->
+  <section class="seccion seccion--blanco" id="experiencias" aria-labelledby="t-exp">
+    <div class="wrap">
+      <div class="cabecera-seccion reveal">
+        <span class="eyebrow">Experiencias</span>
+        <h2 class="titulo" id="t-exp">Más allá de la habitación</h2>
+      </div>
+      <div class="dos">
+        <article class="tarjeta reveal">
+          <span class="num" aria-hidden="true">01</span>
+          <h3>Tienda de aromas</h3>
+          <p>Una pequeña selección de aromas inspirados en las habitaciones del hotel, para llevarte a casa el recuerdo de tu estancia.</p>
+        </article>
+        <article class="tarjeta reveal">
+          <span class="num" aria-hidden="true">02</span>
+          <h3>Estancia personalizada</h3>
+          <p>Antes de llegar, puedes contarnos qué quieres sentir. Te ayudamos a elegir la habitación, el tratamiento del spa y los detalles que mejor encajan contigo.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ubicación -->
+  <section class="seccion seccion--crema" id="ubicacion" aria-labelledby="t-ubicacion">
+    <div class="wrap split">
+      <div class="reveal reveal--izq">
+        <span class="eyebrow">Ubicación</span>
+        <h2 class="titulo" id="t-ubicacion">En Puerto de Sagunto, frente al mar</h2>
+        <p class="lead">Hotel Senses se encuentra en Puerto de Sagunto, en la provincia de Valencia, en primera línea de mar.</p>
+        <p class="direccion"><strong>Dirección:</strong> <mark class="ph">[Dirección]</mark></p>
+      </div>
+      <div class="mapa reveal reveal--der" role="img" aria-label="Mapa de ubicación del hotel (pendiente de insertar)">
+        <mark class="ph">[Insertar mapa de Google Maps]</mark>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservas / Contacto -->
+  <section class="seccion seccion--blanco" id="reservas" aria-labelledby="t-reservas">
+    <div class="wrap split split--top">
+      <div class="reveal reveal--izq">
+        <span class="eyebrow">Reservas y contacto</span>
+        <h2 class="titulo" id="t-reservas">Reserva tu experiencia</h2>
+        <p class="lead">Cuéntanos tus fechas y el tipo de habitación que te interesa. Te responderemos lo antes posible.</p>
+        <ul class="contacto-datos">
+          <li><span>Teléfono</span> <mark class="ph">[Teléfono]</mark></li>
+          <li><span>Correo</span> <mark class="ph">[correo del hotel]</mark></li>
+          <li><span>Dirección</span> <mark class="ph">[Dirección]</mark></li>
+        </ul>
+      </div>
+
+      <div class="form-card reveal reveal--der">
+        <h3>Solicitud de reserva</h3>
+        <form id="form-reserva" novalidate>
+          <div class="form-grid">
+            <div class="campo campo--completo">
+              <label for="nombre">Nombre completo</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+            </div>
+            <div class="campo">
+              <label for="correo">Correo electrónico</label>
+              <input id="correo" name="correo" type="email" autocomplete="email" required>
+            </div>
+            <div class="campo">
+              <label for="telefono">Teléfono (opcional)</label>
+              <input id="telefono" name="telefono" type="tel" autocomplete="tel">
+            </div>
+            <div class="campo">
+              <label for="llegada">Fecha de llegada</label>
+              <input id="llegada" name="llegada" type="date" required>
+            </div>
+            <div class="campo">
+              <label for="salida">Fecha de salida</label>
+              <input id="salida" name="salida" type="date" required>
+            </div>
+            <div class="campo">
+              <label for="personas">Personas</label>
+              <select id="personas" name="personas">
+                <option>1</option>
+                <option selected>2</option>
+                <option>3</option>
+                <option>4</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="habitacion">Tipo de habitación</label>
+              <select id="habitacion" name="habitacion">
+                <option value="Sin preferencia">Sin preferencia</option>
+                <option>Calma</option>
+                <option>Naturaleza</option>
+                <option>Misterio</option>
+                <option>Pasión</option>
+                <option>Universo</option>
+                <option>Renovación</option>
+                <option>Suite Premium</option>
+              </select>
+            </div>
+            <div class="campo campo--completo">
+              <label for="mensaje">Mensaje (opcional)</label>
+              <textarea id="mensaje" name="mensaje" rows="4"></textarea>
+            </div>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn--oro" type="submit">Enviar solicitud</button>
+            <p class="nota">Formulario de demostración: no guarda reservas. Al enviarlo se abre tu correo con la solicitud dirigida a <mark class="ph">[correo del hotel]</mark>.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">Hotel Senses</p>
+        <p class="slogan-pie">Donde cada momento se siente</p>
+        <p>Hotel boutique sensorial de cuatro estrellas frente al mar, en Puerto de Sagunto (Valencia).</p>
+      </div>
+      <nav aria-label="Pie de página">
+        <ul class="footer-nav">
+          <li><a href="#el-hotel">El hotel</a></li>
+          <li><a href="#habitaciones">Habitaciones</a></li>
+          <li><a href="#spa">Spa</a></li>
+          <li><a href="#gastronomia">Gastronomía</a></li>
+          <li><a href="#experiencias">Experiencias</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
+          <li><a href="#reservas">Reservas</a></li>
+        </ul>
+      </nav>
+      <p>Puerto de Sagunto, Valencia (España)<br>Teléfono: <mark class="ph">[Teléfono]</mark></p>
+    </div>
+    <p class="footer-bottom">Proyecto académico de simulación empresarial · CIPFP La Laboral</p>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+<script src="agua.js" defer></script>
+</body>
+</html>
